@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 Smart Floral Exam Garden 🌸</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body {
+      margin: 0; padding: 16px;
+      background: linear-gradient(135deg, #fff0f6 0%, #fce7f3 30%, #e0e7ff 70%, #dcfce7 100%);
+      color: #1e293b; min-height: 100vh; overflow-x: hidden; position: relative;
+    }
+    .flower-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+    .petal { position: absolute; top: -40px; opacity: 0.75; animation: fall linear infinite; }
+    @keyframes fall { 0% { transform: translateY(-40px) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
+
+    .container { max-width: 720px; margin: 0 auto; position: relative; z-index: 10; }
+    .ultra-banner {
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      border: 2.5px solid #f472b6; border-radius: 24px; padding: 20px 16px;
+      text-align: center; box-shadow: 0 12px 30px rgba(219, 39, 119, 0.15); margin-bottom: 20px;
+    }
+    .garland { font-size: 1.35rem; letter-spacing: 5px; margin-bottom: 6px; }
+    .ultra-banner h1 {
+      margin: 0; font-size: 1.6rem;
+      background: linear-gradient(90deg, #be185d, #7c3aed, #059669);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900;
+    }
+    .ultra-banner p { margin: 6px 0 0 0; color: #64748b; font-weight: 600; font-size: 0.94rem; }
+
+    /* Subject Buttons */
+    .subject-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .subject-btn {
+      width: 100%; border-radius: 24px; padding: 26px 20px; text-align: center;
+      color: #ffffff; cursor: pointer; border: 3px solid rgba(255,255,255,0.75);
+      display: block; user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .subject-btn:active { transform: scale(0.97); }
+    .box-sst { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #db2777 100%); box-shadow: 0 10px 24px rgba(234, 88, 12, 0.3); }
+    .box-science { background: linear-gradient(135deg, #10b981 0%, #059669 50%, #0284c7 100%); box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3); }
+    .box-math { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 50%, #ec4899 100%); box-shadow: 0 10px 24px rgba(109, 40, 217, 0.3); }
+
+    .box-flowers { font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 6px; }
+    .box-icon { font-size: 3rem; margin-bottom: 6px; display: block; }
+    .box-title { font-size: 1.55rem; font-weight: 900; margin: 0; text-transform: uppercase; }
+    .box-sub {
+      margin: 10px 0 0 0; font-size: 0.95rem; background: rgba(255,255,255,0.28);
+      display: inline-block; padding: 7px 18px; border-radius: 20px; font-weight: 800;
+    }
+
+    /* Navigation & Chapter Cards */
+    .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; cursor: pointer;
+      font-size: 0.9rem; background: #ffffff; color: #9d174d; border: 2px solid #f472b6;
+    }
+    .chapter-card {
+      width: 100%; text-align: left; background: #ffffff; border: 2px solid #f9a8d4;
+      border-left: 8px solid #db2777; border-radius: 18px; padding: 18px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .chap-info h3 { margin: 0 0 4px 0; font-size: 1.1rem; color: #0f172a; }
+    .chap-info span { font-size: 0.86rem; color: #64748b; font-weight: 600; }
+    .chap-right { display: flex; align-items: center; gap: 10px; }
+    .chap-badge {
+      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+      padding: 6px 10px; border-radius: 10px; font-weight: 700; font-size: 0.82rem;
+    }
+    .arrow-circle {
+      background: #db2777; color: #fff; width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 900; flex-shrink: 0;
+    }
+
+    /* Single Question Exam Header */
+    .exam-top-card {
+      background: #ffffff; padding: 14px 16px; border-radius: 20px; border: 2px solid #f472b6;
+      margin-bottom: 14px; box-shadow: 0 6px 18px rgba(219, 39, 119, 0.1);
+    }
+    .exam-top-card h2 { margin: 0 0 8px 0; font-size: 1.12rem; color: #9d174d; text-align: center; }
+    .progress-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      background: #fdf2f8; padding: 8px 12px; border-radius: 12px; border: 1px dashed #f472b6; font-size: 0.88rem;
+    }
+    .perm-badge { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+    .q-counter { color: #9d174d; font-weight: 800; }
+
+    /* Single Question Card */
+    .q-card {
+      background: #ffffff; padding: 20px 18px; border-radius: 22px;
+      border: 2px solid #fbcfe8; box-shadow: 0 8px 22px rgba(0,0,0,0.06); margin-bottom: 16px;
+    }
+    .q-title { font-weight: 800; font-size: 1.1rem; margin-bottom: 16px; line-height: 1.45; color: #0f172a; }
+    .options-grid { display: grid; gap: 11px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 14px 16px; border: 2px solid #f9a8d4;
+      background: #fffafb; border-radius: 14px; font-size: 1rem; cursor: pointer; color: #1e293b; font-weight: 600;
+      transition: transform 0.1s;
+    }
+    .opt-btn:active:not(:disabled) { transform: scale(0.98); }
+    .opt-btn:disabled { cursor: not-allowed; }
+    .opt-btn.correct { background: #16a34a !important; border-color: #15803d !important; color: #fff !important; font-weight: 700; }
+    .opt-btn.wrong { background: #dc2626 !important; border-color: #b91c1c !important; color: #fff !important; font-weight: 700; }
+
+    /* Previous & Next Bar */
+    .step-controls {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .step-btn {
+      flex: 1; padding: 14px 16px; border-radius: 14px; font-weight: 800; font-size: 1rem;
+      cursor: pointer; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-prev { background: #ffffff; color: #9d174d; border: 2px solid #f472b6; }
+    .btn-next { background: linear-gradient(135deg, #db2777, #7c3aed); color: #ffffff; }
+    .btn-finish { background: linear-gradient(135deg, #059669, #0284c7); color: #ffffff; }
+
+    /* Final Result & Rating Card */
+    .result-card {
+      background: #ffffff; border: 3px solid #f472b6; border-radius: 26px;
+      padding: 26px 20px; text-align: center; box-shadow: 0 14px 34px rgba(219, 39, 119, 0.18);
+    }
+    .rating-badge {
+      display: inline-block; padding: 10px 26px; border-radius: 30px;
+      font-size: 1.5rem; font-weight: 900; margin: 10px 0; letter-spacing: 1px;
+    }
+    .rate-best { background: #dcfce7; color: #15803d; border: 2px solid #16a34a; }
+    .rate-good { background: #dbeafe; color: #1d4ed8; border: 2px solid #2563eb; }
+    .rate-bad  { background: #fee2e2; color: #b91c1c; border: 2px solid #dc2626; }
+
+    .final-score-num {
+      font-size: 2.3rem; font-weight: 900; color: #0f172a; margin: 6px 0;
+    }
+    .quote-box {
+      background: #fdf2f8; border-left: 5px solid #db2777; border-radius: 14px;
+      padding: 14px 16px; margin: 16px 0; font-style: italic; color: #831843;
+      font-weight: 600; font-size: 1rem; line-height: 1.45;
+    }
+    .perm-lock-note {
+      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+      padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; margin-bottom: 16px;
+    }
+    .result-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .btn-reexam { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 0.95rem; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="flower-bg" id="flowerBg"></div>
+
+<div class="container">
+  <!-- SCREEN 1: HOME PAGE -->
+  <div id="homeScreen">
+    <div class="ultra-banner">
+      <div class="garland">🌺 🌸 🌼 🌷 🌻 🌹 💐</div>
+      <h1>Smart Floral Exam Garden</h1>
+      <p>Tap any subject box below to open chapters ➡️</p>
+    </div>
+
+    <div class="subject-grid">
+      <button type="button" class="subject-btn box-sst" id="btnSst">
+        <div class="box-flowers">🌻 🌼 🌺</div>
+        <span class="box-icon">🌍</span>
+        <div class="box-title">SST</div>
+        <div class="box-sub">1 Chapter ➡️</div>
+      </button>
+
+      <button type="button" class="subject-btn box-science" id="btnScience">
+        <div class="box-flowers">🌸 🪷 🌷</div>
+        <span class="box-icon">🔬</span>
+        <div class="box-title">SCIENCE</div>
+        <div class="box-sub">2 Chapters ➡️</div>
+      </button>
+
+      <button type="button" class="subject-btn box-math" id="btnMath">
+        <div class="box-flowers">🌹 💐 🌼</div>
+        <span class="box-icon">📐</span>
+        <div class="box-title">MATH</div>
+        <div class="box-sub">1 Chapter ➡️</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: CHAPTER LIST -->
+  <div id="chapterScreen" class="hidden">
+    <div class="top-nav">
+      <button type="button" class="nav-btn" id="btnBackHome1">🏠 Back to Home</button>
+    </div>
+    <div class="ultra-banner">
+      <div class="garland">🌸 🌺 🌷 🌼 🌻</div>
+      <h1 id="subjectHeading">Science Chapters</h1>
+      <p>Tap any chapter arrow ➡️ to start your touch exam</p>
+    </div>
+    <div id="chapterListContainer"></div>
+  </div>
+
+  <!-- SCREEN 3: ONE-BY-ONE TOUCH EXAM -->
+  <div id="examScreen" class="hidden">
+    <div class="top-nav">
+      <button type="button" class="nav-btn" id="btnBackChapters">⬅️ Chapters</button>
+      <button type="button" class="nav-btn" id="soundToggleBtn">🔊 Sound: ON</button>
+      <button type="button" class="nav-btn" id="btnBackHome2">🏠 Home</button>
+    </div>
+
+    <div class="exam-top-card">
+      <h2 id="examChapterTitle">Chapter 6: Nervous System</h2>
+      <div class="progress-row">
+        <div class="perm-badge" id="permScoreDisplay">🔒 1st Mark: Pending</div>
+        <div class="q-counter" id="qProgressText">Question 1 of 30</div>
+      </div>
+    </div>
+
+    <!-- Single Question View -->
+    <div id="singleQuestionArea">
+      <div class="q-card">
+        <div class="q-title" id="singleQTitle">1. Question text</div>
+        <div class="options-grid" id="singleOptionsGrid"></div>
+      </div>
+
+      <div class="step-controls">
+        <button type="button" class="step-btn btn-prev" id="btnPrevQ">⬅️ Previous</button>
+        <button type="button" class="step-btn btn-next" id="btnNextQ">Next ➡️</button>
+      </div>
+    </div>
+
+    <!-- Final Score & Rating Screen (Shown at the end) -->
+    <div id="finalResultArea" class="result-card hidden">
+      <div style="font-size:2.4rem;" id="resultEmoji">🏆🌸</div>
+      <div class="rating-badge rate-best" id="ratingLabel">BEST</div>
+      <div class="final-score-num" id="finalScoreText">28 / 30</div>
+      <div id="finalAttemptSummary" style="color:#64748b; font-weight:700; margin-bottom:10px;">Attempted: 30 of 30</div>
+      <div class="quote-box" id="motivationalQuote">"Success is the sum of small efforts, repeated day in and day out."</div>
+      <div class="perm-lock-note" id="finalPermBanner">🔒 1st Mark Locked Permanently!</div>
+      <div class="result-actions">
+        <button type="button" class="btn-reexam" id="btnReExam">🔄 Re-Exam</button>
+        <button type="button" class="nav-btn" id="btnResultChapters">⬅️ All Chapters</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Falling Flowers
+  var flowerIcons = ['🌸', '🌺', '🌼', '🌷', '🌻', '🌹', '💮', '🪷'];
+  var flowerBg = document.getElementById('flowerBg');
+  for (var f = 0; f < 18; f++) {
+    var petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.textContent = flowerIcons[f % flowerIcons.length];
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (6 + Math.random() * 7) + 's';
+    petal.style.animationDelay = (Math.random() * 6) + 's';
+    petal.style.fontSize = (18 + Math.random() * 12) + 'px';
+    flowerBg.appendChild(petal);
+  }
+
+  // Gem & Bad Sounds
+  var soundEnabled = true;
+  var audioCtx = null;
+  function initAudio() {
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx && AudioContextClass) audioCtx = new AudioContextClass();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function playGemSound() {
+    if (!soundEnabled) return;
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      var notes = [1046.50, 1318.51, 1567.98, 2093.00];
+      for (var i = 0; i < notes.length; i++) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[i], audioCtx.currentTime + i * 0.06);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime + i * 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.06 + 0.35);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + i * 0.06);
+        osc.stop(audioCtx.currentTime + i * 0.06 + 0.36);
+      }
+    } catch (e) {}
+  }
+  function playBadSound() {
+    if (!soundEnabled) return;
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(155, audioCtx.currentTime);
+      osc.frequency.linearRampToValueAtTime(95, audioCtx.currentTime + 0.38);
+      gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.41);
+    } catch (e) {}
+  }
+
+  // Subjects & Chapters Data
+  var examData = {
+    sst: {
+      title: "🌍 SST Completed Chapters",
+      chapters: [
+        {
+          id: "sst_ch12",
+          name: "Chapter 12: Arrival of the British",
+          questions: [
+            { q: "1. Who discovered the sea route to India in 1498?", opts: ["Christopher Columbus", "Vasco da Gama", "Ferdinand Magellan", "Marco Polo"], ans: 1 },
+            { q: "2. Which company did the British form in 1600 to trade with India?", opts: ["Dutch East India Company", "British East India Company", "French Trade Company", "Royal India Company"], ans: 1 }
+          ]
+        }
+      ]
+    },
+    science: {
+      title: "🔬 Science Completed Chapters",
+      chapters: [
+        {
+          id: "sci_ch6_nervous",
+          name: "Chapter 6: Nervous System — Full Practice (30 Qs)",
+          questions: [
+            { q: "1. Which part of the nervous system is called the 'human computer'?", opts: ["Spinal cord", "Brain", "Nerves", "Vertebral column"], ans: 1 },
+            { q: "2. What is the approximate weight of a human brain?", opts: ["0.5 kg", "1.3 kg (3 pounds)", "2.5 kg", "3.5 kg"], ans: 1 },
+            { q: "3. Which bony structure protects the brain?", opts: ["Ribcage", "Vertebral column", "Skull", "Pelvis"], ans: 2 },
+            { q: "4. Which is the biggest part of the brain situated in the top half?", opts: ["Cerebellum", "Medulla Oblongata", "Cerebrum", "Spinal cord"], ans: 2 },
+            { q: "5. Which part of the brain do we use when solving math problems and learning lessons?", opts: ["Cerebrum", "Cerebellum", "Brain stem", "Optic nerve"], ans: 0 },
+            { q: "6. About how many neurons does the human brain consist of?", opts: ["86 million", "86 billion", "10 billion", "500 million"], ans: 1 },
+            { q: "7. Which hemisphere of the brain controls logic, math, and analysis?", opts: ["Right hemisphere", "Left hemisphere", "Lower hemisphere", "Back hemisphere"], ans: 1 },
+            { q: "8. Which hemisphere of the brain controls creativity, arts, and imagination?", opts: ["Left hemisphere", "Right hemisphere", "Central hemisphere", "Cerebellum"], ans: 1 },
+            { q: "9. Which part of the brain is also called the 'little brain'?", opts: ["Cerebrum", "Medulla", "Cerebellum", "Cornea"], ans: 2 },
+            { q: "10. Which part of the brain maintains upright posture and balance of the body?", opts: ["Cerebellum", "Cerebrum", "Medulla Oblongata", "Iris"], ans: 0 },
+            { q: "11. Which part connects the brain to the spinal cord and controls breathing and swallowing?", opts: ["Cerebrum", "Cerebellum", "Medulla Oblongata (Brain Stem)", "Retina"], ans: 2 },
+            { q: "12. Roughly what percentage of the body's total energy does the brain use?", opts: ["5%", "10%", "20%", "50%"], ans: 2 },
+            { q: "13. What are nerve cells called?", opts: ["Nephrons", "Neurons", "Rods", "Cones"], ans: 1 },
+            { q: "14. Which nerves carry messages from sense organs to the brain?", opts: ["Motor nerves", "Mixed nerves", "Sensory nerves", "Optic muscles"], ans: 2 },
+            { q: "15. Which nerves carry messages from the brain downward to muscles?", opts: ["Sensory nerves", "Motor nerves", "Mixed nerves", "Auditory nerves"], ans: 1 },
+            { q: "16. Which nerves carry messages in both directions?", opts: ["Sensory nerves", "Motor nerves", "Mixed nerves", "Rods"], ans: 2 },
+            { q: "17. Why is recovery from a brain or spinal cord injury difficult?", opts: ["They have no blood", "Central nervous system cells cannot divide to make new cells", "They are made of bone", "They shrink quickly"], ans: 1 },
+            { q: "18. Which structure is called the 'information highway of the body'?", opts: ["Cerebrum", "Spinal cord", "Optic nerve", "Outer ear"], ans: 1 },
+            { q: "19. What protects the spinal cord?", opts: ["Skull", "Ribcage", "Vertebral column (backbone)", "Sclera"], ans: 2 },
+            { q: "20. Sudden automatic responses like pulling your hand away from a hot object are called:", opts: ["Voluntary actions", "Reflex actions", "Memory actions", "Sclera actions"], ans: 1 },
+            { q: "21. Which organ controls reflex actions directly for an immediate response?", opts: ["Cerebrum", "Spinal cord", "Heart", "Middle ear"], ans: 1 },
+            { q: "22. What is the clear, glass-like layer covering the front of the eye?", opts: ["Sclera", "Iris", "Cornea", "Retina"], ans: 2 },
+            { q: "23. What is the tough 'white' part of the eye called?", opts: ["Pupil", "Sclera", "Lens", "Cornea"], ans: 1 },
+            { q: "24. Which colored part of the eye controls the amount of light entering it?", opts: ["Iris", "Retina", "Lens", "Optic nerve"], ans: 0 },
+            { q: "25. What happens to the pupil in bright light?", opts: ["It gets bigger", "It gets very small", "It turns white", "It disappears"], ans: 1 },
+            { q: "26. Which part of the eye acts like a camera sensor where the upside-down image forms?", opts: ["Cornea", "Iris", "Retina", "Sclera"], ans: 2 },
+            { q: "27. Which photoreceptor cells in the retina help us see colours in bright light?", opts: ["Rods", "Cones", "Neurons", "Pupils"], ans: 1 },
+            { q: "28. Which part of the ear helps maintain the body's balance?", opts: ["Outer ear", "Middle ear", "Eardrum only", "Earlobe"], ans: 1 },
+            { q: "29. Why should you never clean your ears with a matchstick or hairpin?", opts: ["It causes water buildup", "It may damage the eardrum", "It blocks the optic nerve", "It shrinks the brain"], ans: 1 },
+            { q: "30. What is a person who can use both hands equally well called?", opts: ["Logical", "Ambidextrous", "Reflexive", "Sensory"], ans: 1 }
+          ]
+        },
+        {
+          id: "sci_ch6_worksheet_15",
+          name: "Chapter 6: Nervous System — Important MCQs (15 Qs)",
+          questions: [
+            { q: "1. Which part of the body is called the 'human computer' and acts as the control center of the entire body?", opts: ["Heart", "Brain", "Stomach", "Lungs"], ans: 1 },
+            { q: "2. About how much does an average human brain weigh?", opts: ["0.5 kg", "5.0 kg", "1.3 kg", "10.0 kg"], ans: 2 },
+            { q: "3. Which is the biggest part of the brain that helps us think, learn, and solve math problems?", opts: ["Cerebrum", "Cerebellum", "Medulla", "Spinal Cord"], ans: 0 },
+            { q: "4. If you are able to ride a bicycle or walk in a straight line without falling over, which part of your brain is working hard to keep your balance and posture?", opts: ["Cerebrum", "Optic nerve", "Cerebellum", "Cornea"], ans: 2 },
+            { q: "5. Which part of the brain stem controls involuntary functions like breathing, swallowing, and heartbeat even while you are asleep?", opts: ["Cerebrum", "Medulla", "Iris", "Cerebellum"], ans: 1 },
+            { q: "6. The brain is a very soft and delicate organ. What hard bony structure protects it from injury?", opts: ["Ribcage", "Backbone", "Collarbone", "Skull"], ans: 3 },
+            { q: "7. What are the tiny, special nerve cells that make up our nervous system called?", opts: ["Blood cells", "Neurons", "Muscle fibers", "Bone cells"], ans: 1 },
+            { q: "8. Which type of nerves carry messages from sense organs (like skin, eyes, and ears) up to the brain?", opts: ["Motor nerves", "Sensory nerves", "Reflex nerves", "Mixed nerves"], ans: 1 },
+            { q: "9. What is the main job of motor nerves in our body?", opts: ["To carry sight messages from the eyes to the brain", "To protect the eardrum from loud sounds", "To carry messages downwards from the brain to make muscles move", "To keep the body balanced in the middle ear"], ans: 2 },
+            { q: "10. The spinal cord is a delicate bundle of nerves that runs down your back. Which protective bony column surrounds and guards it?", opts: ["Skull", "Vertebral column", "Ribcage", "Jawbone"], ans: 1 },
+            { q: "11. When you accidentally touch a hot iron and pull your hand back instantly without waiting for the brain to think, what is this quick automatic action called?", opts: ["Memory recall", "Reflex action", "Creative thinking", "Voluntary movement"], ans: 1 },
+            { q: "12. Which part of the eye is the colored ring that controls the amount of light entering the eye?", opts: ["Cornea", "Pupil", "Iris", "Retina"], ans: 2 },
+            { q: "13. The retina has two types of photoreceptor cells. Which ones help us see in dim light (in black and white)?", opts: ["Rods", "Cones", "Corneas", "Lenses"], ans: 0 },
+            { q: "14. Which part of the human ear is responsible for maintaining the body's balance?", opts: ["Outer ear", "Middle ear", "Earlobe", "Optic nerve"], ans: 1 },
+            { q: "15. Which nerve carries electrical picture messages from the retina of the eye to the brain?", opts: ["Spinal cord", "Auditory nerve", "Motor nerve", "Optic nerve"], ans: 3 }
+          ]
+        }
+      ]
+    },
+    math: {
+      title: "📐 Math Completed Chapters",
+      chapters: [
+        {
+          id: "math_ch1",
+          name: "Chapter 1: Large Numbers & Fractions",
+          questions: [
+            { q: "1. What is the place value of 7 in 4,72,510?", opts: ["700", "7,000", "70,000", "7,00,000"], ans: 2 },
+            { q: "2. How many zeros are there in 1 Crore?", opts: ["5", "6", "7", "8"], ans: 2 }
+          ]
+        }
+      ]
+    }
+  };
+
+  var activeSubjectKey = null;
+  var activeChapter = null;
+  var currentIndex = 0;
+  var userAnswers = []; // Stores selected index or null for each question
+
+  function showOnly(screenId) {
+    document.getElementById('homeScreen').classList.add('hidden');
+    document.getElementById('chapterScreen').classList.add('hidden');
+    document.getElementById('examScreen').classList.add('hidden');
+    document.getElementById(screenId).classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function openSubject(subKey) {
+    activeSubjectKey = subKey;
+    var subject = examData[subKey];
+    document.getElementById('subjectHeading').textContent = subject.title;
+
+    var listContainer = document.getElementById('chapterListContainer');
+    listContainer.innerHTML = '';
+
+    for (var i = 0; i < subject.chapters.length; i++) {
+      (function(chap) {
+        var savedPerm = null;
+        try { savedPerm = localStorage.getItem('perm_' + chap.id); } catch (e) {}
+        var badgeText = savedPerm
+          ? '🔒 1st Mark: ' + JSON.parse(savedPerm).score + '/' + chap.questions.length
+          : chap.questions.length + ' Qs';
+
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'chapter-card';
+        card.onclick = function() { startChapterExam(chap); };
+        card.innerHTML =
+          '<div class="chap-info">' +
+            '<h3>' + chap.name + '</h3>' +
+            '<span>Tap arrow for 1-by-1 touch exam</span>' +
+          '</div>' +
+          '<div class="chap-right">' +
+            '<div class="chap-badge">' + badgeText + '</div>' +
+            '<div class="arrow-circle">➡️</div>' +
+          '</div>';
+        listContainer.appendChild(card);
+      })(subject.chapters[i]);
+    }
+
+    showOnly('chapterScreen');
+  }
+
+  function startChapterExam(chapter) {
+    activeChapter = chapter;
+    currentIndex = 0;
+    userAnswers = [];
+    for (var i = 0; i < chapter.questions.length; i++) {
+      userAnswers.push(null);
+    }
+
+    document.getElementById('examChapterTitle').textContent = chapter.name;
+    document.getElementById('singleQuestionArea').classList.remove('hidden');
+    document.getElementById('finalResultArea').classList.add('hidden');
+    loadChapterPermanentMark();
+    renderSingleQuestion();
+    showOnly('examScreen');
+  }
+
+  function loadChapterPermanentMark() {
+    var saved = null;
+    try { saved = localStorage.getItem('perm_' + activeChapter.id); } catch (e) {}
+    var display = document.getElementById('permScoreDisplay');
+    var total = activeChapter.questions.length;
+    if (saved) {
+      var data = JSON.parse(saved);
+      display.textContent = '🔒 1st Mark: ' + data.score + ' / ' + total + ' (' + data.rating + ')';
+    } else {
+      display.textContent = '🔒 1st Mark: Pending';
+    }
+  }
+
+  function renderSingleQuestion() {
+    var total = activeChapter.questions.length;
+    var item = activeChapter.questions[currentIndex];
+    var chosen = userAnswers[currentIndex];
+
+    document.getElementById('qProgressText').textContent = 'Question ' + (currentIndex + 1) + ' of ' + total;
+    document.getElementById('singleQTitle').textContent = item.q;
+
+    var grid = document.getElementById('singleOptionsGrid');
+    grid.innerHTML = '';
+
+    for (var oIdx = 0; oIdx < item.opts.length; oIdx++) {
+      (function(optIndex) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = String.fromCharCode(65 + optIndex) + '. ' + item.opts[optIndex];
+
+        if (chosen !== null) {
+          btn.disabled = true;
+          if (optIndex === item.ans) {
+            btn.classList.add('correct');
+          } else if (optIndex === chosen) {
+            btn.classList.add('wrong');
+          }
+        } else {
+          btn.onclick = function() {
+            userAnswers[currentIndex] = optIndex;
+            if (optIndex === item.ans) {
+              playGemSound();
+            } else {
+              playBadSound();
+            }
+            renderSingleQuestion();
+          };
+        }
+
+        grid.appendChild(btn);
+      })(oIdx);
+    }
+
+    // Update Previous & Next buttons
+    var prevBtn = document.getElementById('btnPrevQ');
+    var nextBtn = document.getElementById('btnNextQ');
+
+    prevBtn.disabled = (currentIndex === 0);
+
+    if (currentIndex === total - 1) {
+      nextBtn.textContent = '🏁 Submit & See Score';
+      nextBtn.className = 'step-btn btn-finish';
+    } else {
+      nextBtn.textContent = 'Next ➡️';
+      nextBtn.className = 'step-btn btn-next';
+    }
+  }
+
+  function finishAndShowResults() {
+    var total = activeChapter.questions.length;
+    var score = 0;
+    var attempted = 0;
+
+    for (var i = 0; i < total; i++) {
+      if (userAnswers[i] !== null) {
+        attempted++;
+        if (userAnswers[i] === activeChapter.questions[i].ans) {
+          score++;
+        }
+      }
+    }
+
+    // Calculate Rating based on user's rule (>25 Best, >20 Good, <=20 Bad)
+    // Scaled proportionally if a chapter has fewer than 30 questions (e.g. 15 Qs)
+    var scaled30 = (score / total) * 30;
+    var rating = '';
+    var badgeClass = '';
+    var emoji = '';
+    var quote = '';
+
+    if (scaled30 > 25) {
+      rating = 'BEST';
+      badgeClass = 'rating-badge rate-best';
+      emoji = '🏆🌟🌸';
+      quote = '"Excellence is not an act, it is a habit. Keep shining like a bright star!"';
+    } else if (scaled30 > 20) {
+      rating = 'GOOD';
+      badgeClass = 'rating-badge rate-good';
+      emoji = '👏🌷✨';
+      quote = '"Good job! You are very close to the top—a little more revision will make you the BEST!"';
+    } else {
+      rating = 'BAD';
+      badgeClass = 'rating-badge rate-bad';
+      emoji = '📖💪🌼';
+      quote = '"Mistakes are proof that you are trying. Read the chapter once more and take a Re-Exam—you can do it!"';
+    }
+
+    // Save 1st Mark Permanently if not yet saved
+    var key = 'perm_' + activeChapter.id;
+    try {
+      if (!localStorage.getItem(key)) {
+        var now = new Date();
+        localStorage.setItem(key, JSON.stringify({
+          score: score,
+          rating: rating,
+          date: now.toLocaleDateString()
+        }));
+      }
+      var savedData = JSON.parse(localStorage.getItem(key));
+      document.getElementById('finalPermBanner').textContent =
+        '🔒 Permanent 1st Mark: ' + savedData.score + ' / ' + total + ' (' + savedData.rating + ' • ' + savedData.date + ')';
+    } catch (e) {}
+
+    loadChapterPermanentMark();
+
+    document.getElementById('resultEmoji').textContent = emoji;
+    var badgeEl = document.getElementById('ratingLabel');
+    badgeEl.textContent = rating;
+    badgeEl.className = badgeClass;
+
+    document.getElementById('finalScoreText').textContent = score + ' / ' + total;
+    document.getElementById('finalAttemptSummary').textContent =
+      'Questions Attempted: ' + attempted + ' of ' + total + '  |  Correct: ' + score;
+    document.getElementById('motivationalQuote').textContent = quote;
+
+    document.getElementById('singleQuestionArea').classList.add('hidden');
+    document.getElementById('finalResultArea').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  // Event Listeners
+  document.getElementById('btnSst').onclick = function() { openSubject('sst'); };
+  document.getElementById('btnScience').onclick = function() { openSubject('science'); };
+  document.getElementById('btnMath').onclick = function() { openSubject('math'); };
+  document.getElementById('btnBackHome1').onclick = function() { showOnly('homeScreen'); };
+  document.getElementById('btnBackHome2').onclick = function() { showOnly('homeScreen'); };
+  document.getElementById('btnBackChapters').onclick = function() {
+    if (activeSubjectKey) openSubject(activeSubjectKey);
+    else showOnly('homeScreen');
+  };
+  document.getElementById('btnResultChapters').onclick = function() {
+    if (activeSubjectKey) openSubject(activeSubjectKey);
+    else showOnly('homeScreen');
+  };
+
+  document.getElementById('btnPrevQ').onclick = function() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderSingleQuestion();
+    }
+  };
+
+  document.getElementById('btnNextQ').onclick = function() {
+    if (currentIndex < activeChapter.questions.length - 1) {
+      currentIndex++;
+      renderSingleQuestion();
+    } else {
+      finishAndShowResults();
+    }
+  };
+
+  document.getElementById('btnReExam').onclick = function() {
+    if (activeChapter) {
+      startChapterExam(activeChapter);
+    }
+  };
+
+  document.getElementById('soundToggleBtn').onclick = function() {
+    soundEnabled = !soundEnabled;
+    this.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+  };
+</script>
+</body>
+</html>

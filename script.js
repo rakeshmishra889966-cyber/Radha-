@@ -81,7 +81,7 @@ const examData = {
     chapters: [
       {
         id: "sci_ch6_nervous",
-        name: "Chapter 6: Nervous System",
+        name: "Chapter 6: Nervous System (Full 30 Qs)",
         questions: [
           { q: "1. Which part of the nervous system is called the 'human computer'?", opts: ["Spinal cord", "Brain", "Nerves", "Vertebral column"], ans: 1 },
           { q: "2. What is the approximate weight of a human brain?", opts: ["0.5 kg", "1.3 kg (3 pounds)", "2.5 kg", "3.5 kg"], ans: 1 },
@@ -114,61 +114,17 @@ const examData = {
           { q: "29. Why should you never clean your ears with a matchstick or hairpin?", opts: ["It causes water buildup", "It may damage the eardrum", "It blocks the optic nerve", "It shrinks the brain"], ans: 1 },
           { q: "30. What is a person who can use both hands equally well called?", opts: ["Logical", "Ambidextrous", "Reflexive", "Sensory"], ans: 1 }
         ]
-      }
-    ]
-  },
-  math: {
-    title: "📐 Math Completed Chapters",
-    chapters: [
+      },
       {
-        id: "math_ch1",
-        name: "Chapter 1: Large Numbers & Fractions",
+        id: "sci_ch6_worksheet_15",
+        name: "Chapter 6: Nervous System — Important MCQs (15 Qs)",
         questions: [
-          { q: "1. What is the place value of 7 in 4,72,510?", opts: ["700", "7,000", "70,000", "7,00,000"], ans: 2 },
-          { q: "2. How many zeros are there in 1 Crore?", opts: ["5", "6", "7", "8"], ans: 2 }
-        ]
-      }
-    ]
-  }
-};
-
-document.getElementById('sstCount').textContent = `${examData.sst.chapters.length} Chapter(s) Ready`;
-document.getElementById('scienceCount').textContent = `${examData.science.chapters.length} Chapter(s) Ready`;
-document.getElementById('mathCount').textContent = `${examData.math.chapters.length} Chapter(s) Ready`;
-
-// 4. Navigation & Exam Engine
-let activeSubjectKey = null;
-let activeChapter = null;
-let currentScore = 0;
-let answeredCount = 0;
-
-function showOnly(screenId) {
-  ['homeScreen', 'chapterScreen', 'examScreen'].forEach(id => {
-    document.getElementById(id).classList.add('hidden');
-  });
-  document.getElementById(screenId).classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function goHome() {
-  showOnly('homeScreen');
-}
-
-function openSubject(subKey) {
-  activeSubjectKey = subKey;
-  const subject = examData[subKey];
-  document.getElementById('subjectHeading').textContent = subject.title;
-
-  const listContainer = document.getElementById('chapterListContainer');
-  listContainer.innerHTML = '';
-
-  subject.chapters.forEach((chap) => {
-    const savedPerm = localStorage.getItem('perm_' + chap.id);
-    const badgeText = savedPerm
-      ? `🔒 1st Mark: ${JSON.parse(savedPerm).score}/${chap.questions.length}`
-      : `🌸 Tap to Start (${chap.questions.length} Qs)`;
-
-    const card = document.createElement('div');
-    card.className = 'chapter-card';
-    card.onclick = () => startChapterExam(chap);
-    card.innerHTML = `<div class="chap-info"><h3>${chap.name}</h3><span>${chap.questions.length} Questions • Touch Exam</span></div><div class="chap-badge">${badgeText}</div>`;
+          { q: "1. Which part of the body is called the 'human computer' and acts as the control center of the entire body?", opts: ["Heart", "Brain", "Stomach", "Lungs"], ans: 1 },
+          { q: "2. About how much does an average human brain weigh?", opts: ["0.5 kg", "5.0 kg", "1.3 kg", "10.0 kg"], ans: 2 },
+          { q: "3. Which is the biggest part of the brain that helps us think, learn, and solve math problems?", opts: ["Cerebrum", "Cerebellum", "Medulla", "Spinal Cord"], ans: 0 },
+          { q: "4. If you are able to ride a bicycle or walk in a straight line without falling over, which part of your brain is working hard to keep your balance and posture?", opts: ["Cerebrum", "Optic nerve", "Cerebellum", "Cornea"], ans: 2 },
+          { q: "5. Which part of the brain stem controls involuntary functions like breathing, swallowing, and heartbeat even while you are asleep?", opts: ["Cerebrum", "Medulla", "Iris", "Cerebellum"], ans: 1 },
+          { q: "6. The brain is a very soft and delicate organ. What hard bony structure protects it from injury?", opts: ["Ribcage", "Backbone", "Collarbone", "Skull"], ans: 3 },
+          { q: "7. What are the tiny, special nerve cells that make up our nervous system called?", opts: ["Blood cells", "Neurons", "Muscle fibers", "Bone cells"], ans: 1 },
+          { q: "8. Which type of nerves carry messages from sense organs (like skin, eyes, and ears) up to the brain?", opts: ["Motor nerves", "Sensory nerves", "Reflex nerves", "Mixed nerves"], ans: 1 },
+          { q: "9. What is the main job of motor nerves in our body?", opts: ["To carry sight messages from the eyes to the brain", "To protect the eardrum from loud sounds", "To carry messages downwards from the brain to make muscles move", "To keep the body balanced in the middle ear"], ans: 2 },

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 Smart Floral Exam Garden 🌸</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="flower-bg" id="flowerBg"></div>
+
+<div class="container">
+
+  <!-- SCREEN 1: HOME PAGE (3 ULTRA SUBJECT BOXES) -->
+  <div id="homeScreen">
+    <div class="ultra-banner">
+      <div class="garland">🌺 🌸 🌼 🌷 🌻 🌹 💐</div>
+      <h1>Smart Floral Exam Garden</h1>
+      <p>Choose a subject box below to practice completed chapters</p>
+    </div>
+
+    <div class="subject-grid">
+      <div class="subject-box box-sst" onclick="openSubject('sst')">
+        <div class="box-flowers">🌻 🌼 🌺</div>
+        <span class="box-icon">🌍</span>
+        <h2 class="box-title">SST</h2>
+        <div class="box-sub" id="sstCount">1 Chapter Ready</div>
+      </div>
+
+      <div class="subject-box box-science" onclick="openSubject('science')">
+        <div class="box-flowers">🌸 🪷 🌷</div>
+        <span class="box-icon">🔬</span>
+        <h2 class="box-title">Science</h2>
+        <div class="box-sub" id="scienceCount">1 Chapter Ready</div>
+      </div>
+
+      <div class="subject-box box-math" onclick="openSubject('math')">
+        <div class="box-flowers">🌹 💐 🌼</div>
+        <span class="box-icon">📐</span>
+        <h2 class="box-title">Math</h2>
+        <div class="box-sub" id="mathCount">1 Chapter Ready</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: CHAPTER-WISE LIST -->
+  <div id="chapterScreen" class="hidden">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="goHome()">🏠 Back to Home</button>
+    </div>
+    <div class="ultra-banner">
+      <div class="garland">🌸 🌺 🌷 🌼 🌻</div>
+      <h1 id="subjectHeading">Science Chapters</h1>
+      <p>Tap a completed chapter to begin your touch exam</p>
+    </div>
+    <div id="chapterListContainer"></div>
+  </div>
+
+  <!-- SCREEN 3: TOUCH EXAM -->
+  <div id="examScreen" class="hidden">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="backToChapters()">⬅️ Back to Chapters</button>
+      <button class="nav-btn" onclick="goHome()">🏠 Home</button>
+    </div>
+    <div class="exam-header">
+      <h2 id="examChapterTitle">Chapter 6: Nervous System</h2>
+      <div class="score-bar">
+        <div class="perm-badge" id="permScoreDisplay">🔒 1st Mark (Permanent): Pending</div>
+        <div class="curr-badge" id="currScoreDisplay">🌺 Score: 0 / 30</div>
+      </div>
+      <div class="exam-controls">
+        <button class="btn-reexam" onclick="restartCurrentChapter()">🔄 Re-Exam</button>
+        <button class="btn-sound" id="soundToggleBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      </div>
+    </div>
+    <div id="quizContainer"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
